@@ -1,0 +1,209 @@
+.hud-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  font-family: 'Orbitron', 'Courier New', monospace;
+  color: white;
+  z-index: 1000;
+}
+
+.hud-container > * {
+  pointer-events: auto;
+}
+
+/* Top Left - Stats */
+.hud-stats {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(76, 209, 196, 0.5);
+  border-radius: 10px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+}
+
+.stat-icon {
+  font-size: 24px;
+}
+
+.stat-value {
+  color: #4ecdc4;
+  font-weight: bold;
+}
+
+/* Top Right - District */
+.hud-district {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(108, 92, 231, 0.5);
+  border-radius: 10px;
+  padding: 15px;
+  text-align: right;
+  min-width: 200px;
+}
+
+.district-name {
+  font-size: 24px;
+  color: #6c5ce7;
+  font-weight: bold;
+  margin-bottom: 5px;
+  text-shadow: 0 0 10px rgba(108, 92, 231, 0.8);
+}
+
+.district-coords {
+  font-size: 14px;
+  color: #a29bfe;
+  margin-bottom: 5px;
+  font-family: 'Courier New', monospace;
+}
+
+.nearby-players {
+  font-size: 14px;
+  color: #ff6b6b;
+}
+
+/* Bottom Left - Actions */
+.hud-actions {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+.action-btn {
+  width: 60px;
+  height: 60px;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(76, 209, 196, 0.5);
+  border-radius: 10px;
+  font-size: 28px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.action-btn:hover {
+  background: rgba(76, 209, 196, 0.3);
+  border-color: #4ecdc4;
+  transform: translateY(-5px);
+  box-shadow: 0 5px 20px rgba(76, 209, 196, 0.5);
+}
+
+.action-btn:active {
+  transform: translateY(-2px);
+}
+
+/* Bottom Right - Minimap */
+.hud-minimap {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 150px;
+  height: 150px;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(76, 209, 196, 0.5);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.minimap {
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+}
+
+/* Center - Crosshair */
+.crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.crosshair-dot {
+  width: 4px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+/* Notifications */
+.hud-notifications {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin-top: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.notification {
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 190, 11, 0.5);
+  border-radius: 10px;
+  padding: 15px 25px;
+  color: #ffe66d;
+  font-size: 16px;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hud-stats,
+  .hud-district {
+    padding: 10px;
+  }
+
+  .district-name {
+    font-size: 18px;
+  }
+
+  .action-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+  }
+
+  .hud-minimap {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+/* Location: client/src/components/UI/HUD.css */
